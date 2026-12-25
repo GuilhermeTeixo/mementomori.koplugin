@@ -56,8 +56,9 @@ local L10N = require("mementomori_l10n")
 
 local function detectLanguage()
     local lang = G_reader_settings and G_reader_settings:readSetting("language")
-    if not lang then return "pt" end
-    return lang:match("^(%a%a)") or "pt"
+    -- Sem idioma salvo, o KOReader está no padrão (inglês/C): não assumir pt.
+    if not lang or lang == "" or lang == "C" then return "en" end
+    return lang:match("^(%a%a)") or "en"
 end
 
 local dict = L10N[detectLanguage()]
